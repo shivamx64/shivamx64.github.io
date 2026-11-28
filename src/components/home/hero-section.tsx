@@ -88,7 +88,7 @@ export function HeroSection() {
           <div className="flex items-center gap-4">
             <span className="relative block size-14 shrink-0 overflow-hidden border border-border bg-muted">
               <Image
-                src="/images/profile/avatar.png"
+                src="/images/profile/avatar.webp"
                 alt={`${siteConfig.name} portrait`}
                 fill
                 sizes="56px"

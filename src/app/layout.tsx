@@ -5,6 +5,7 @@ import "@/app/globals.css";
 
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/config/site";
+import { socialLinks } from "@/config/social";
 import { absoluteUrl } from "@/lib/utils";
 
 const geistSans = Geist({
@@ -48,10 +49,10 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     images: [
       {
-        url: absoluteUrl("/images/og/default-og.svg"),
+        url: absoluteUrl("/images/og/default-og.png"),
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} portfolio preview`,
+        alt: `${siteConfig.name} — design engineer, software engineer, digital product builder`,
       },
     ],
   },
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: [absoluteUrl("/images/og/default-og.svg")],
+    images: [absoluteUrl("/images/og/default-og.png")],
   },
 };
 
@@ -68,6 +69,22 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#f6f3ec" },
     { media: "(prefers-color-scheme: dark)", color: "#1a1917" },
   ],
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  email: `mailto:${siteConfig.email}`,
+  jobTitle: "Design Engineer",
+  description: siteConfig.description,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: siteConfig.location,
+  },
+  sameAs: socialLinks.filter((link) => link.external).map((link) => link.href),
+  knowsAbout: [...siteConfig.keywords],
 };
 
 export default function RootLayout({
@@ -86,6 +103,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: "document.documentElement.classList.add('js');",
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <ThemeProvider
           defaultTheme="system"

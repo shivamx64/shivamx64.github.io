@@ -88,7 +88,6 @@ export const products: Product[] = [
     caseStudy: "/projects/kiroku",
     links: [
       { href: "https://kiroku-rouge.vercel.app/", label: "Live site" },
-      { href: "https://github.com/shivamx64/kiroku", label: "GitHub" },
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Go", "Gin"],
   },

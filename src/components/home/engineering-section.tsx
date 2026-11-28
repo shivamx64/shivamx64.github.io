@@ -5,10 +5,7 @@ import { GitHubContributionGraph } from "@/components/github/github-contribution
 import { Reveal } from "@/components/motion/reveal";
 import { SectionShell } from "@/components/shared/section-shell";
 import { siteConfig } from "@/config/site";
-import {
-  getGitHubContributions,
-  GitHubContributionsError,
-} from "@/lib/github";
+import { getGitHubContributions } from "@/lib/github";
 import type { ExperienceEntry } from "@/types/content";
 import type { GitHubContributionsResponse } from "@/types/github";
 

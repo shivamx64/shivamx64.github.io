@@ -8,7 +8,7 @@ import { socialLinks } from "@/config/social";
 /** Continues the inverted closing band so the page ends as one block. */
 export function Footer() {
   return (
-    <footer className="border-t border-background/20 bg-foreground text-background">
+    <footer className="border-t border-background/20 bg-foreground text-background print:hidden">
       <div className="content-width py-10 sm:py-12">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div>

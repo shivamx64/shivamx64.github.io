@@ -42,7 +42,7 @@ export const nowEntries: NowEntry[] = [
     title: "StreamiX",
     note: "Keeping the transcoding pipeline honest under load: job queues, worker fleets, fault tolerance, and containerized FFmpeg that behaves in production.",
     tags: ["Go", "RabbitMQ", "FFmpeg"],
-    href: "/projects/streamix",
+    href: "/projects/StreamiX",
   },
   {
     status: "exploring",

@@ -14,12 +14,25 @@ export const metadata = buildPageMetadata({
 export default function ResumePage() {
   return (
     <div className="space-y-8 pb-12">
+      {/* Print-only identity block so the PDF stands on its own. */}
+      <header className="hidden print:block">
+        <h1 className="font-heading text-3xl tracking-[-0.02em] text-foreground">
+          {siteConfig.name}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">{siteConfig.role}</p>
+        <p className="mt-2 font-mono text-[0.7rem] tracking-[0.06em] text-muted-foreground">
+          {siteConfig.email} · {siteConfig.location} · {siteConfig.url}
+        </p>
+        <div className="mt-4 border-t border-border" />
+      </header>
+
       <PageHeader
         eyebrow="Resume"
         title="Recent backend, DevOps, cloud, and Kubernetes work"
-        description="Short version here. PDF if you need the formal one."
+        description="The short version. Grab the PDF if you need the formal one."
+        className="print:hidden"
         actions={
-          <ButtonLink href={siteConfig.resumePath} variant="outline">
+          <ButtonLink href={siteConfig.resumePath} variant="outline" className="print:hidden">
             Download resume
           </ButtonLink>
         }
@@ -55,6 +68,24 @@ export default function ResumePage() {
             </ul>
           </article>
         ))}
+      </section>
+      <section className="content-width border-t border-border/60 pt-6">
+        <div className="flex items-center gap-4">
+          <p className="eyebrow">Skills</p>
+          <span aria-hidden="true" className="h-px flex-1 bg-border/80" />
+        </div>
+        <dl className="mt-5 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          {siteConfig.skills.groups.map((group) => (
+            <div key={group.label}>
+              <dt className="font-mono text-[0.66rem] tracking-[0.14em] text-muted-foreground uppercase">
+                {group.label}
+              </dt>
+              <dd className="mt-2 text-sm leading-6 text-foreground/85">
+                {group.items.join(", ")}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
     </div>
   );

@@ -13,7 +13,6 @@ export const siteConfig = {
     process.env.NEXT_PUBLIC_GITHUB_USERNAME?.trim() || "shivamx64",
   url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://shivam-jha.dev",
   resumePath: "/resume/shivam-jha-resume.pdf",
-  status: "Open to backend, DevOps, cloud, and platform roles.",
   availability: "Open to work · Immediately",
   keywords: [
     "Shivam Jha",
@@ -124,7 +123,6 @@ export const siteConfig = {
     ],
   },
   contact: {
-    title: "Got any idea, let's talk.",
     description:
       "If you have an opportunity, a question, or just want to say hi, feel free to reach out. I’m always open to connecting with fellow engineers, discussing potential collaborations, or sharing insights on backend systems, DevOps, cloud infrastructure, and Kubernetes.",
   },

@@ -33,7 +33,7 @@ export default async function ProjectsPage() {
             rel="noreferrer"
             className={buttonVariants({ variant: "outline" })}
           >
-            View all projects
+            View on GitHub
             <ArrowUpRight className="size-4" />
           </a>
         </div>

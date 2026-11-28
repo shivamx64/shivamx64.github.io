@@ -14,7 +14,7 @@ export function buildPageMetadata({
   title,
   description = siteConfig.description,
   pathname = "/",
-  image = "/images/og/default-og.svg",
+  image = "/images/og/default-og.png",
 }: PageMetadataOptions): Metadata {
   const url = absoluteUrl(pathname);
   const imageUrl = absoluteUrl(image);
