@@ -91,7 +91,7 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
       className={cn(
-        "font-heading text-lg font-medium tracking-[-0.04em] text-foreground",
+        "font-heading text-lg tracking-[-0.015em] text-foreground",
         className,
       )}
       {...props}

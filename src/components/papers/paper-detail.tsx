@@ -21,7 +21,7 @@ export function PaperDetail({ paper }: PaperDetailProps) {
         </ButtonLink>
         <p className="eyebrow">Papershelf</p>
         <div className="space-y-4">
-          <h1 className="font-heading text-4xl font-medium tracking-[-0.05em] text-foreground sm:text-5xl">
+          <h1 className="font-heading text-4xl tracking-[-0.02em] text-foreground sm:text-5xl">
             {paper.title}
           </h1>
           <p className="text-base leading-8 text-muted-foreground sm:text-lg">

@@ -17,7 +17,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
             src={post.coverImage}
             alt=""
             fill
-            priority
+            preload
             sizes="(min-width: 1024px) 760px, 100vw"
             className="object-cover"
           />
@@ -38,7 +38,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
       <div className="max-w-3xl space-y-5 border-t border-border/60 pt-8">
         <p className="eyebrow">{post.category}</p>
         <div className="space-y-4">
-          <h1 className="font-heading text-4xl font-medium text-foreground sm:text-5xl">
+          <h1 className="font-heading text-4xl tracking-[-0.02em] text-foreground sm:text-5xl">
             {post.title}
           </h1>
           <p className="text-base leading-8 text-muted-foreground sm:text-lg">

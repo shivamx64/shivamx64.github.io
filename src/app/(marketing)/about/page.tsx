@@ -27,7 +27,7 @@ export default function AboutPage() {
             </p>
           ))}
           <div className="space-y-4 border-t border-border/60 pt-6">
-            <h2 className="font-heading text-2xl font-medium tracking-[-0.04em] text-foreground">
+            <h2 className="font-heading text-2xl tracking-[-0.015em] text-foreground">
               Working principles
             </h2>
             <ul className="space-y-3 text-sm leading-7 text-muted-foreground">
@@ -44,7 +44,7 @@ export default function AboutPage() {
             <ul className="space-y-3 text-sm leading-7 text-muted-foreground">
               {siteConfig.currentFocus.map((item) => (
                 <li key={item.title}>
-                  <span className="font-heading text-[0.95rem] font-medium text-foreground">
+                  <span className="font-heading text-[0.95rem] tracking-[-0.01em] text-foreground">
                     {item.title}
                   </span>
                   <br />
@@ -59,7 +59,7 @@ export default function AboutPage() {
       <section className="content-width border-t border-border/60 pt-8">
         <div className="max-w-2xl space-y-3">
           <p className="eyebrow">Experience snapshot</p>
-          <h2 className="font-heading text-3xl font-medium tracking-[-0.05em] text-foreground">
+          <h2 className="font-heading text-3xl tracking-[-0.02em] text-foreground">
             Work that shaped how I operate systems
           </h2>
         </div>
@@ -70,7 +70,7 @@ export default function AboutPage() {
               className="border-t border-border/60 pt-4"
             >
               <div className="space-y-3">
-                <h3 className="font-heading text-xl font-medium tracking-[-0.04em] text-foreground">
+                <h3 className="font-heading text-xl tracking-[-0.015em] text-foreground">
                   {entry.role}
                 </h3>
                 <p className="text-sm text-muted-foreground">

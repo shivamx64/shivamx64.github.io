@@ -14,7 +14,7 @@ export function BlogListItem({ post }: BlogListItemProps) {
       <div className="space-y-4">
         <div className="space-y-2">
           <p className="eyebrow">{post.category}</p>
-          <h2 className="font-heading text-2xl font-medium text-foreground sm:text-[1.7rem]">
+          <h2 className="font-heading text-2xl tracking-[-0.015em] text-foreground sm:text-[1.7rem]">
             <Link href={post.url} className="hover:text-primary">
               {post.title}
             </Link>

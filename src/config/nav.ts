@@ -1,8 +1,29 @@
 import type { NavItem } from "@/types/nav";
 
 export const navigationItems: NavItem[] = [
-  { href: "/blog", label: "Blog", description: "Backend, DevOps, cloud, and OSS writing" },
-  { href: "/papershelf", label: "Papershelf", description: "Systems papers I am reading" },
-  { href: "/projects", label: "Projects", description: "Backend, cloud, and Kubernetes work" },
-  { href: "/contact", label: "Contact", description: "Ways to reach out" },
+  {
+    href: "/projects",
+    label: "Work",
+    description: "Selected engineering projects and case studies",
+  },
+  {
+    href: "/products",
+    label: "Products",
+    description: "Digital products I design, build, and ship",
+  },
+  {
+    href: "/blog",
+    label: "Writing",
+    description: "Notes on backend systems, DevOps, and cloud native work",
+  },
+  {
+    href: "/about",
+    label: "About",
+    description: "How I think about engineering, product, and design",
+  },
+  {
+    href: "/contact",
+    label: "Contact",
+    description: "Engineering roles, product work, and collaborations",
+  },
 ];

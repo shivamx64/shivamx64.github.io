@@ -5,25 +5,25 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border text-[0.76rem] font-medium uppercase tracking-[0.16em] transition-colors outline-none focus-visible:ring-4 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 font-heading",
+  "group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-none border font-mono text-[0.7rem] font-medium tracking-[0.16em] uppercase transition-all duration-200 outline-none focus-visible:ring-4 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "border-foreground/10 bg-foreground text-background hover:bg-foreground/90",
+          "border-foreground/15 bg-foreground text-background hover:border-primary hover:bg-primary hover:text-primary-foreground",
         secondary:
-          "border-border/70 bg-secondary/60 text-secondary-foreground hover:bg-secondary/90",
+          "border-border bg-secondary/70 text-secondary-foreground hover:border-foreground/40 hover:bg-secondary",
         outline:
-          "border-border/75 bg-background/30 text-foreground hover:bg-muted/35",
+          "border-border bg-transparent text-foreground hover:border-foreground/50 hover:bg-foreground hover:text-background",
         ghost:
           "border-transparent bg-transparent text-muted-foreground hover:text-foreground",
         link: "rounded-none border-transparent px-0 text-foreground underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-3.5",
-        sm: "h-8 px-3 text-[0.72rem]",
-        lg: "h-10 px-4",
-        icon: "size-8 rounded-md px-0",
+        default: "h-10 px-4",
+        sm: "h-8 px-3.5 text-[0.66rem]",
+        lg: "h-11 px-6",
+        icon: "size-8 rounded-none px-0",
       },
     },
     defaultVariants: {

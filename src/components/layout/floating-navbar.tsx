@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 import { navigationItems } from "@/config/nav";
 import { siteConfig } from "@/config/site";
@@ -11,52 +12,113 @@ import { cn } from "@/lib/utils";
 
 export function FloatingNavbar() {
   const pathname = usePathname();
-  const initials = siteConfig.name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
+  const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const frameRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const update = () => {
+      frameRef.current = null;
+      setScrolled(window.scrollY > 12);
+
+      const total =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = total > 0 ? Math.min(window.scrollY / total, 1) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
+
+    const onScroll = () => {
+      if (frameRef.current === null) {
+        frameRef.current = window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frameRef.current !== null) window.cancelAnimationFrame(frameRef.current);
+    };
+  }, []);
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-50">
-      <div className="content-width">
-        <div className="pointer-events-auto mx-auto flex w-full max-w-5xl items-center justify-between rounded-full border border-border/70 bg-background/80 px-2.5 py-1.5 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={cn(
+          "relative border-b transition-colors duration-300",
+          scrolled
+            ? "border-border/70 bg-background/85 backdrop-blur-md"
+            : "border-transparent bg-background/0",
+        )}
+      >
+        <div className="content-width flex h-16 items-center justify-between gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full px-2.5 py-1.5 text-xs text-foreground"
+            className="group flex shrink-0 items-center gap-2.5"
+            aria-label={`${siteConfig.name} — home`}
           >
-            <span className="font-heading text-[0.82rem] uppercase tracking-[0.16em]">
-              {initials}
+            <span
+              aria-hidden="true"
+              className="grid size-7 place-items-center border border-foreground/30 font-mono text-[0.6rem] leading-none font-medium text-foreground transition-colors duration-200 group-hover:border-primary group-hover:text-primary"
+            >
+              SJ
             </span>
-            <span className="hidden text-[0.78rem] text-muted-foreground sm:block">
-              {siteConfig.firstName}
+            <span className="font-heading text-[1.05rem] leading-none tracking-[-0.01em] text-foreground">
+              {siteConfig.name}
             </span>
           </Link>
-          <nav className="hidden items-center gap-0.5 md:flex">
+
+          <nav
+            aria-label="Primary"
+            className="hidden items-center gap-0.5 md:flex"
+          >
             {navigationItems.map((item) => {
               const isActive =
                 item.href === "/"
                   ? pathname === item.href
-                  : pathname.startsWith(item.href);
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-1.5 font-heading text-[0.72rem] uppercase tracking-[0.16em] text-muted-foreground transition hover:text-foreground",
-                    isActive && "bg-muted/55 text-foreground",
+                    "group relative px-3 py-2 text-[0.82rem] transition-colors duration-200",
+                    isActive
+                      ? "text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {item.label}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-x-3 bottom-0.5 h-px origin-left bg-foreground transition-transform duration-300 ease-out",
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                    )}
+                  />
                 </Link>
               );
             })}
           </nav>
-          <div className="flex items-center gap-1">
+
+          <div className="flex shrink-0 items-center gap-1">
             <ThemeToggle />
             <MobileNav />
           </div>
         </div>
+
+        {/* Scroll progress hairline, anchored to the header's bottom border. */}
+        <span
+          ref={progressRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-primary"
+        />
       </div>
     </header>
   );

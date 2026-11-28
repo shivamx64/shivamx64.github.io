@@ -33,7 +33,7 @@ export default function ResumePage() {
           >
             <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between">
               <div>
-                <h2 className="font-heading text-2xl font-medium tracking-[-0.04em] text-foreground">
+                <h2 className="font-heading text-2xl tracking-[-0.015em] text-foreground">
                   {entry.role}
                 </h2>
                 <p className="text-sm text-muted-foreground">

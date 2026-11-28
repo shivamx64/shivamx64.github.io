@@ -1,38 +1,49 @@
+import type { PropsWithChildren, ReactNode } from "react";
+
+import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { cn } from "@/lib/utils";
 
-type SectionShellProps = React.ComponentProps<"section"> & {
+type SectionShellProps = PropsWithChildren<{
   id?: string;
+  index?: string;
   eyebrow?: string;
-  title: string;
+  title: ReactNode;
   description?: string;
-  align?: "left" | "center";
-};
+  action?: ReactNode;
+  className?: string;
+  contentClassName?: string;
+}>;
 
 export function SectionShell({
   id,
+  index,
   eyebrow,
   title,
   description,
-  align = "left",
+  action,
   className,
+  contentClassName,
   children,
-  ...props
 }: SectionShellProps) {
   return (
     <section
       id={id}
-      className={cn("section-anchor border-t border-border/60 py-12 sm:py-14", className)}
-      {...props}
+      className={cn("section-anchor border-t border-border/70", className)}
     >
-      <div className="content-width">
-        <SectionHeading
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
-          align={align}
-        />
-        <div className="mt-10">{children}</div>
+      <div className="content-width py-16 sm:py-20 lg:py-24">
+        <Reveal>
+          <SectionHeading
+            index={index}
+            eyebrow={eyebrow}
+            title={title}
+            description={description}
+            action={action}
+          />
+        </Reveal>
+        <Reveal delay={90} className={cn("mt-11 sm:mt-14", contentClassName)}>
+          {children}
+        </Reveal>
       </div>
     </section>
   );

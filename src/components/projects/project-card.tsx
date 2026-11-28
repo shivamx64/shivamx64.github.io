@@ -1,72 +1,107 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { ExternalLink } from "@/components/shared/external-link";
-import { Tag } from "@/components/shared/tag";
+import { ProjectStatus } from "@/components/projects/project-status";
+import { cn } from "@/lib/utils";
 import type { ContentEntry, ProjectFrontmatter } from "@/types/content";
 
 type ProjectCardProps = {
   project: ContentEntry<ProjectFrontmatter>;
+  index: number;
 };
 
-export function ProjectCard({ project }: ProjectCardProps) {
-  const projectImage =
-    project.coverImage ?? "/images/projects/project-placeholder.svg";
+/** Case-study row for the projects index: alternating editorial composition. */
+export function ProjectCard({ project, index }: ProjectCardProps) {
+  const projectImage = project.coverImage ?? "/images/projects/project-placeholder.svg";
+  const flip = index % 2 === 1;
 
   return (
-    <article className="group grid overflow-hidden border border-border/80 bg-card/55 shadow-[0_20px_60px_rgb(15_23_42/0.06)] transition duration-300 hover:-translate-y-1 hover:border-foreground/20 hover:bg-card/80 hover:shadow-[0_28px_80px_rgb(15_23_42/0.11)] dark:shadow-[0_24px_70px_rgb(0_0_0/0.28)] dark:hover:border-foreground/25 dark:hover:shadow-[0_32px_90px_rgb(0_0_0/0.42)] md:grid-cols-2">
+    <article className="group grid gap-6 border-t border-border pt-9 first:border-t-0 first:pt-0 lg:grid-cols-2 lg:gap-10">
       <Link
         href={project.url}
         aria-label={`Open ${project.title}`}
-        className="relative min-h-64 overflow-hidden bg-secondary md:min-h-full"
+        className={cn(
+          "relative block aspect-[16/10] overflow-hidden border border-border bg-muted",
+          flip && "lg:order-2",
+        )}
       >
         <Image
           src={projectImage}
-          alt=""
+          alt={`${project.title} preview`}
           fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.16),transparent_42%,rgb(255_255_255/0.08))] mix-blend-screen dark:bg-[linear-gradient(135deg,rgb(255_255_255/0.08),transparent_46%,rgb(255_255_255/0.03))]" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-foreground/20 md:inset-y-0 md:left-auto md:h-auto md:w-px" />
+        <span className="absolute top-0 left-0 border-r border-b border-border bg-background/95 px-3 py-2 font-mono text-[0.64rem] tracking-[0.18em] text-primary tabular-nums uppercase backdrop-blur-sm">
+          {String(index + 1).padStart(2, "0")}
+        </span>
       </Link>
 
-      <div className="flex min-h-[320px] flex-col justify-between p-5 sm:p-6">
-        <div className="space-y-5">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <p className="eyebrow">{project.status}</p>
-              <span>{project.timeline}</span>
-            </div>
-            <h3 className="font-heading text-[1.35rem] font-medium text-foreground">
-              <Link href={project.url} className="hover:text-primary">
-                {project.title}
-              </Link>
-            </h3>
-            <p className="text-sm leading-7 text-muted-foreground">
-              {project.excerpt}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Tag key={tag}>{tag}</Tag>
-            ))}
-          </div>
+      <div className="flex min-w-0 flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <ProjectStatus status={project.status} />
+          <span className="font-mono text-[0.66rem] tracking-[0.1em] text-muted-foreground tabular-nums">
+            {project.timeline}
+          </span>
         </div>
 
-        <div className="mt-6 space-y-4 border-t border-border/60 pt-4">
-          <div className="flex flex-wrap gap-3 text-sm">
-            {project.links.map((link) => (
-              <ExternalLink key={link.href} href={link.href}>
-                {link.label}
-              </ExternalLink>
+        <h2 className="mt-4 font-heading text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.04] font-normal tracking-[-0.02em]">
+          <Link href={project.url} className="link-underline decoration-primary/70">
+            {project.title}
+          </Link>
+        </h2>
+
+        <p className="mt-4 max-w-xl text-[0.95rem] leading-7 text-muted-foreground">
+          {project.excerpt}
+        </p>
+
+        {project.metrics.length ? (
+          <ul className="mt-5 space-y-0">
+            {project.metrics.slice(0, 3).map((metric) => (
+              <li
+                key={metric}
+                className="flex gap-3 border-t border-border/70 py-2.5 text-[0.88rem] leading-6 text-foreground/85"
+              >
+                <span aria-hidden="true" className="mt-2 size-1 shrink-0 bg-primary" />
+                <span>{metric}</span>
+              </li>
             ))}
-          </div>
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
-            {project.stack.map((item) => (
-              <span key={item}>{item}</span>
-            ))}
-          </div>
+          </ul>
+        ) : null}
+
+        <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.66rem] tracking-[0.08em] text-foreground/70 uppercase">
+          {project.stack.slice(0, 6).map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
+          {project.links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="link-underline inline-flex items-center gap-1.5 pb-0.5 font-mono text-[0.68rem] tracking-[0.14em] text-foreground uppercase"
+            >
+              {link.label}
+              <ArrowRight
+                aria-hidden="true"
+                className="size-3 transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </a>
+          ))}
+          <Link
+            href={project.url}
+            className="link-underline ml-auto inline-flex items-center gap-1.5 pb-0.5 font-mono text-[0.68rem] tracking-[0.14em] text-muted-foreground uppercase hover:text-foreground"
+          >
+            Case study
+            <ArrowRight
+              aria-hidden="true"
+              className="size-3 transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
         </div>
       </div>
     </article>

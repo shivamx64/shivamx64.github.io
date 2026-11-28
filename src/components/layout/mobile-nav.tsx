@@ -2,18 +2,28 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, BookOpen, FolderGit2, FileText, Mail } from "lucide-react";
+import {
+  Boxes,
+  LayoutGrid,
+  Mail,
+  Menu,
+  NotebookPen,
+  User,
+  X,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { navigationItems } from "@/config/nav";
+import { socialLinks } from "@/config/social";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, React.ReactNode> = {
-  Blog: <BookOpen className="size-4" />,
-  Papershelf: <FileText className="size-4" />,
-  Projects: <FolderGit2 className="size-4" />,
-  Contact: <Mail className="size-4" />,
+  Work: <LayoutGrid aria-hidden="true" className="size-4" />,
+  Products: <Boxes aria-hidden="true" className="size-4" />,
+  Writing: <NotebookPen aria-hidden="true" className="size-4" />,
+  About: <User aria-hidden="true" className="size-4" />,
+  Contact: <Mail aria-hidden="true" className="size-4" />,
 };
 
 export function MobileNav() {
@@ -21,65 +31,80 @@ export function MobileNav() {
 
   return (
     <div className="relative md:hidden">
-      {/* Trigger */}
       <button
-        aria-label="Open navigation"
+        aria-label={open ? "Close navigation" : "Open navigation"}
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center justify-center rounded-full p-2 text-muted-foreground hover:text-foreground"
+        className="inline-flex size-9 items-center justify-center border border-transparent text-foreground transition-colors hover:border-border"
       >
         {open ? <X className="size-4" /> : <Menu className="size-4" />}
       </button>
 
-      {/* Overlay (prevents interaction + gives focus) */}
       <AnimatePresence>
         {open && (
           <>
             <motion.div
-              className="fixed inset-0 z-40"
+              className="fixed inset-0 z-40 bg-background/60 backdrop-blur-[2px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
               onClick={() => setOpen(false)}
             />
 
-            {/* Dropdown panel */}
             <motion.div
-              initial={{ opacity: 0, y: -12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-              className="
-                fixed top-20 left-1/2 -translate-x-1/2
-                w-[min(92vw,420px)]
-                rounded-2xl border border-border/60
-                bg-background/95 backdrop-blur-xl
-                shadow-xl
-                z-50
-                overflow-hidden
-              "
+              role="dialog"
+              aria-label="Site navigation"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-16 right-4 left-4 z-50 overflow-hidden border border-border bg-background shadow-2xl sm:left-auto sm:w-[22rem]"
             >
-              {/* Nav items */}
-              <div className="flex flex-col p-2">
-                {navigationItems.map((item) => (
+              <nav aria-label="Mobile" className="flex flex-col p-2">
+                {navigationItems.map((item, index) => (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted-foreground transition hover:bg-muted/60 hover:text-foreground"
-                    )}
+                    className="group flex items-start gap-3 px-3 py-3 transition-colors hover:bg-muted/70"
                   >
-                    {iconMap[item.label]}
-                    <span>{item.label}</span>
+                    <span className="mt-1.5 font-mono text-[0.62rem] text-muted-foreground tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-heading text-xl leading-tight tracking-[-0.01em] text-foreground">
+                        {item.label}
+                      </span>
+                      {item.description ? (
+                        <span className="mt-0.5 block text-[0.78rem] leading-5 text-muted-foreground">
+                          {item.description}
+                        </span>
+                      ) : null}
+                    </span>
+                    <span className="mt-1.5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground">
+                      {iconMap[item.label]}
+                    </span>
                   </Link>
                 ))}
-              </div>
+              </nav>
 
-              {/* Footer */}
-              <div className="flex items-center justify-between border-t border-border/60 px-4 py-3">
-                <span className="text-xs text-muted-foreground">
-                  Theme
-                </span>
+              <div className="flex items-center justify-between border-t border-border px-3 py-2.5">
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
+                  {socialLinks.slice(0, 4).map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noreferrer" : undefined}
+                      className={cn(
+                        "font-mono text-[0.64rem] tracking-[0.12em] text-muted-foreground uppercase transition-colors hover:text-foreground",
+                      )}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
                 <ThemeToggle />
               </div>
             </motion.div>

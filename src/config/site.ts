@@ -1,12 +1,12 @@
 export const siteConfig = {
   name: "Shivam Jha",
   firstName: "Shivam",
-  role: "Backend Engineering, DevOps & Cloud engineer",
+  role: "Design Engineer, Software Engineer & Digital Product Builder",
   title:
-    "Cloud Native backend engineer building APIs, delivery paths, and infrastructure around Kubernetes and the CNCF ecosystem.",
+    "Design engineer building digital products, backend APIs, delivery paths, and infrastructure around Kubernetes and the CNCF ecosystem.",
   shortTitle: "Backend, DevOps, cloud, and CNCF ecosystem",
   description:
-    "Portfolio and engineering notes on backend systems, DevOps, cloud infrastructure, Kubernetes, and open source work in the CNCF ecosystem.",
+    "Portfolio of Shivam Jha — design engineer and software engineer building digital products, backend systems, cloud infrastructure, and open source work in the CNCF ecosystem.",
   email: "shivamkumar87148@gmail.com",
   location: "Bengaluru, India",
   githubUsername:
@@ -15,14 +15,11 @@ export const siteConfig = {
   resumePath: "/resume/shivam-jha-resume.pdf",
   status: "Open to backend, DevOps, cloud, and platform roles.",
   availability: "Open to work · Immediately",
-  heroBadges: [
-    "Bengaluru, India",
-    "Backend + DevOps + Cloud",
-    "OSS contributor",
-    "Technical writer",
-  ],
   keywords: [
     "Shivam Jha",
+    "Design engineer",
+    "Software engineer",
+    "Digital product builder",
     "Backend engineer",
     "DevOps engineer",
     "Cloud engineer",
@@ -37,11 +34,16 @@ export const siteConfig = {
     "Technical writing",
   ],
   hero: {
-    eyebrow: "Hi, I’m Shivam.",
+    eyebrow: "Design Engineer · Software Engineer · Digital Product Builder",
+    headline: {
+      lead: "I design and engineer ",
+      emphasis: "digital products",
+      tail: " — from the data path to the interface.",
+    },
     intro:
-      "I am currently focused on Backend engineering, DevOps, and Cloud Infrastructure.",
+      "Backend systems, delivery paths, and infrastructure around Kubernetes and the CNCF ecosystem — plus the products and interfaces built on top of them.",
     subcopy:
-      "My work sits around APIs, CI/CD, containers, AWS, Kubernetes, observability, and open source in the CNCF ecosystem. I ship fast, take ownership of my work, and stay close to the mess to fix it when it breaks.",
+      "Most of my work sits around APIs, CI/CD, containers, AWS, Kubernetes, observability, and open source. I ship fast, take ownership of my work, and stay close to the mess to fix it when it breaks.",
   },
   currentFocus: [
     {

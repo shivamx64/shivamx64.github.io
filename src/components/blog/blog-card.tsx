@@ -14,7 +14,7 @@ export function BlogCard({ post }: BlogCardProps) {
       <div className="space-y-4">
         <div className="space-y-2">
           <p className="eyebrow">{post.category}</p>
-          <h3 className="font-heading text-[1.35rem] font-medium tracking-[-0.04em] text-foreground">
+          <h3 className="font-heading text-[1.35rem] tracking-[-0.015em] text-foreground">
             <Link href={post.url} className="hover:text-primary">
               {post.title}
             </Link>

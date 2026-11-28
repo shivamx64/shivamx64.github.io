@@ -25,65 +25,76 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-signal: var(--signal);
+  --color-signal-foreground: var(--signal-foreground);
   --radius-sm: calc(var(--radius) * 0.65);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.35);
   --radius-2xl: calc(var(--radius) * 1.8);
   --font-sans: var(--font-geist-sans);
-  --font-heading: var(--font-geist-mono);
+  --font-heading: var(--font-instrument);
+  --font-display: var(--font-instrument);
   --font-mono: var(--font-geist-mono);
 }
 
+/*
+  Ink & Signal — warm paper stock, near-black ink, one vermilion signal accent.
+  Palette values are kept in oklch so light/dark stay perceptually balanced.
+*/
 :root {
-  --background: oklch(0.987 0.004 92);
-  --foreground: oklch(0.23 0.012 252);
-  --card: oklch(0.992 0.003 92 / 0.62);
-  --card-foreground: oklch(0.23 0.012 252);
-  --popover: oklch(0.992 0.003 92 / 0.95);
-  --popover-foreground: oklch(0.23 0.012 252);
-  --primary: oklch(0.39 0.035 248);
-  --primary-foreground: oklch(0.985 0.003 92);
-  --secondary: oklch(0.965 0.004 92);
-  --secondary-foreground: oklch(0.23 0.012 252);
-  --muted: oklch(0.968 0.004 92);
-  --muted-foreground: oklch(0.48 0.012 252);
-  --accent: oklch(0.958 0.006 90);
-  --accent-foreground: oklch(0.24 0.012 252);
-  --destructive: oklch(0.59 0.2 28);
-  --border: oklch(0.89 0.006 92);
-  --input: oklch(0.925 0.005 92);
-  --ring: oklch(0.54 0.03 246 / 0.24);
-  --texture-grid: rgb(51 65 85 / 0.055);
-  --texture-dot: rgb(51 65 85 / 0.06);
-  --texture-dot-strong: rgb(51 65 85 / 0.12);
-  --paper-accent: oklch(0.92 0.012 86);
-  --radius: 0.95rem;
+  --background: oklch(0.972 0.007 85);
+  --foreground: oklch(0.21 0.01 55);
+  --card: oklch(0.99 0.004 85);
+  --card-foreground: oklch(0.21 0.01 55);
+  --popover: oklch(0.99 0.004 85);
+  --popover-foreground: oklch(0.21 0.01 55);
+  --primary: oklch(0.565 0.17 37);
+  --primary-foreground: oklch(0.98 0.005 85);
+  --secondary: oklch(0.942 0.008 85);
+  --secondary-foreground: oklch(0.25 0.01 55);
+  --muted: oklch(0.945 0.008 85);
+  --muted-foreground: oklch(0.485 0.014 55);
+  --accent: oklch(0.932 0.011 82);
+  --accent-foreground: oklch(0.24 0.01 55);
+  --destructive: oklch(0.58 0.2 28);
+  --border: oklch(0.878 0.008 80);
+  --input: oklch(0.912 0.007 80);
+  --ring: oklch(0.565 0.17 37 / 0.35);
+  --signal: oklch(0.565 0.17 37);
+  --signal-foreground: oklch(0.98 0.005 85);
+  --texture-grid: oklch(0.878 0.008 80 / 0.5);
+  --texture-dot: oklch(0.845 0.01 80 / 0.55);
+  --texture-dot-strong: oklch(0.8 0.012 80 / 0.7);
+  --paper-accent: oklch(0.935 0.014 82);
+  --radius: 0.5rem;
 }
 
 .dark {
-  --background: oklch(0.145 0.002 95);
-  --foreground: oklch(0.91 0.003 95);
-  --card: oklch(0.19 0.002 95 / 0.5);
-  --card-foreground: oklch(0.91 0.003 95);
-  --popover: oklch(0.19 0.002 95 / 0.94);
-  --popover-foreground: oklch(0.91 0.003 95);
-  --primary: oklch(0.76 0.004 95);
-  --primary-foreground: oklch(0.145 0.002 95);
-  --secondary: oklch(0.235 0.002 95);
-  --secondary-foreground: oklch(0.91 0.003 95);
-  --muted: oklch(0.22 0.002 95);
-  --muted-foreground: oklch(0.7 0.003 95);
-  --accent: oklch(0.255 0.002 95);
-  --accent-foreground: oklch(0.91 0.003 95);
+  --background: oklch(0.185 0.008 55);
+  --foreground: oklch(0.93 0.006 85);
+  --card: oklch(0.225 0.008 55);
+  --card-foreground: oklch(0.93 0.006 85);
+  --popover: oklch(0.225 0.008 55);
+  --popover-foreground: oklch(0.93 0.006 85);
+  --primary: oklch(0.72 0.15 37);
+  --primary-foreground: oklch(0.185 0.008 55);
+  --secondary: oklch(0.255 0.008 55);
+  --secondary-foreground: oklch(0.93 0.006 55);
+  --muted: oklch(0.25 0.008 55);
+  --muted-foreground: oklch(0.67 0.01 55);
+  --accent: oklch(0.28 0.008 55);
+  --accent-foreground: oklch(0.93 0.006 85);
   --destructive: oklch(0.72 0.16 25);
-  --border: oklch(0.31 0.002 95 / 0.82);
-  --input: oklch(0.27 0.002 95 / 0.88);
-  --ring: oklch(0.72 0.004 95 / 0.24);
-  --texture-grid: rgb(245 245 245 / 0.04);
-  --texture-dot: rgb(245 245 245 / 0.04);
-  --texture-dot-strong: rgb(245 245 245 / 0.08);
-  --paper-accent: oklch(0.28 0.002 95);
+  --border: oklch(0.325 0.01 55 / 0.85);
+  --input: oklch(0.29 0.008 55 / 0.9);
+  --ring: oklch(0.72 0.15 37 / 0.35);
+  --signal: oklch(0.72 0.15 37);
+  --signal-foreground: oklch(0.185 0.008 55);
+  --texture-grid: oklch(0.325 0.01 55 / 0.55);
+  --texture-dot: oklch(0.36 0.01 55 / 0.6);
+  --texture-dot-strong: oklch(0.42 0.01 55 / 0.7);
+  --paper-accent: oklch(0.27 0.008 55);
 }
 
 @layer base {
@@ -93,10 +104,13 @@
 
   html {
     @apply font-sans antialiased;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground font-sans;
+    text-wrap: pretty;
+    overflow-x: clip;
   }
 
   a {
@@ -105,5 +119,9 @@
 
   ::selection {
     @apply bg-primary/15;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary/70;
   }
 }

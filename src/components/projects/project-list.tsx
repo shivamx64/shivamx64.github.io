@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/shared/empty-state";
+import { Reveal } from "@/components/motion/reveal";
 import type { ContentEntry, ProjectFrontmatter } from "@/types/content";
 
 import { ProjectCard } from "./project-card";
@@ -18,9 +19,11 @@ export function ProjectList({ projects }: ProjectListProps) {
   }
 
   return (
-    <div className="grid gap-5">
-      {projects.map((project) => (
-        <ProjectCard key={project.slug} project={project} />
+    <div className="space-y-12 sm:space-y-16">
+      {projects.map((project, index) => (
+        <Reveal key={project.slug} delay={(index % 2) * 60}>
+          <ProjectCard project={project} index={index} />
+        </Reveal>
       ))}
     </div>
   );

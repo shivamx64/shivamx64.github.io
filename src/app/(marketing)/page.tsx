@@ -1,12 +1,11 @@
-import { ContactCtaSection } from "@/components/home/contact-cta-section";
-import { CurrentFocusSection } from "@/components/home/current-focus-section";
-import { ExperienceSection } from "@/components/home/experience-section";
-import { FeaturedProjectsSection } from "@/components/home/featured-projects-section";
-import { GithubActivitySection } from "@/components/home/github-activity-section";
+import { AboutSection } from "@/components/home/about-section";
+import { ContactSection } from "@/components/home/contact-section";
+import { EngineeringSection } from "@/components/home/engineering-section";
 import { HeroSection } from "@/components/home/hero-section";
-import { PapershelfSection } from "@/components/home/papershelf-section";
-import { RecentBlogsSection } from "@/components/home/recent-blogs-section";
-import { TechStackSection } from "@/components/home/tech-stack-section";
+import { NowSection } from "@/components/home/now-section";
+import { ProductsSection } from "@/components/home/products-section";
+import { SelectedWorkSection } from "@/components/home/selected-work-section";
+import { WritingSection } from "@/components/home/writing-section";
 import { experienceEntries } from "@/content/experience/experience";
 import { HOME_COLLECTION_LIMITS } from "@/lib/constants";
 import {
@@ -25,14 +24,13 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection />
-      <CurrentFocusSection />
-      <ExperienceSection experience={experienceEntries} />
-      <TechStackSection />
-      <GithubActivitySection />
-      <FeaturedProjectsSection projects={projects} />
-      <PapershelfSection papers={papers} />
-      <RecentBlogsSection posts={posts} />
-      <ContactCtaSection />
+      <SelectedWorkSection projects={projects} />
+      <ProductsSection />
+      <EngineeringSection experience={experienceEntries} />
+      <NowSection />
+      <WritingSection posts={posts} papers={papers} />
+      <AboutSection />
+      <ContactSection />
     </>
   );
 }

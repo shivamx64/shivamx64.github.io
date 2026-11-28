@@ -21,7 +21,7 @@ export default function ContactPage() {
         <ContactForm />
         <aside className="h-fit space-y-5 border-t border-border/60 pt-6 lg:border-t-0 lg:border-l lg:pl-6">
           <div className="space-y-2">
-            <h2 className="font-heading text-xl font-medium tracking-[-0.04em] text-foreground">
+            <h2 className="font-heading text-xl tracking-[-0.015em] text-foreground">
               Direct channels
             </h2>
             <p className="text-sm leading-7 text-muted-foreground">
