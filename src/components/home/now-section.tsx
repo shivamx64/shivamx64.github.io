@@ -21,7 +21,7 @@ export function NowSection() {
   return (
     <SectionShell
       id="now"
-      index="04"
+      index="03"
       eyebrow="Currently building"
       title={
         <>

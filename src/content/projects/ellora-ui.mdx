@@ -1,0 +1,45 @@
+---
+title: ElloraUI
+excerpt: "A React and TypeScript component library shipped as a versioned UI package with its own CLI, built on Next.js and Tailwind inside a pnpm monorepo."
+publishedAt: "2026-03-13"
+coverImage: "/images/projects/elloraui.png"
+tags:
+  - react
+  - typescript
+  - tailwind
+  - nextjs
+featured: true
+status: Active build
+role: Creator and maintainer
+timeline: 2025 - Present
+stack:
+  - React
+  - TypeScript
+  - Tailwind
+  - Next.js
+  - pnpm
+# TODO: Add real GitHub and Site URLs once available. Links stay empty so no
+# placeholder/broken anchors are rendered; the case study link is generated above.
+links: []
+metrics:
+  - Publishes a reusable UI package (v0.1.0) from a pnpm monorepo.
+  - Ships a companion CLI for adding and managing components.
+---
+
+## What it is
+
+ElloraUI is a React and TypeScript component library packaged as a publishable UI package, currently at `v0.1.0`, with a CLI for wiring components into a project.
+
+It lives in a pnpm monorepo alongside a Next.js and Tailwind setup, so the library and its documentation surface share one source of truth.
+
+## Problem it solves
+
+Copy-pasting interface primitives between projects drifts quickly. ElloraUI keeps a consistent, typed component foundation in one versioned package while still letting projects pull pieces in through the CLI.
+
+## How it is built
+
+The monorepo separates the published UI package from the CLI and the Next.js demo/docs app. Tailwind provides the styling layer, while TypeScript keeps component props and package exports predictable across releases.
+
+## Current status
+
+Active build. The UI package and CLI are usable at `v0.1.0`, with more components and release polish still in progress.

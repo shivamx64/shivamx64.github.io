@@ -168,6 +168,7 @@ html.js .hero-in {
   }
 }
 
+
 /* Printing and PDF export: scroll reveals and entrance animations must
    never leave content invisible on paper. */
 @media print {

@@ -55,7 +55,11 @@ export function SelectedWorkSection({ projects }: SelectedWorkSectionProps) {
           {rest.length ? (
             <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {rest.map((project, position) => (
-                <Reveal key={project.slug} delay={position * 80}>
+                <Reveal
+                  key={project.slug}
+                  delay={position * 80}
+                  className="h-full"
+                >
                   <SupportingProject project={project} index={position + 2} />
                 </Reveal>
               ))}

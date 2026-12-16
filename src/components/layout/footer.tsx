@@ -43,14 +43,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/papershelf"
-                  className="text-[0.88rem] text-background/75 transition-colors hover:text-background"
-                >
-                  Papershelf
-                </Link>
-              </li>
             </ul>
           </nav>
 

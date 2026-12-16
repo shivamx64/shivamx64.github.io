@@ -17,7 +17,7 @@ export function WritingSection({ posts, papers }: WritingSectionProps) {
   return (
     <SectionShell
       id="writing"
-      index="05"
+      index="04"
       eyebrow="Writing & notes"
       title={
         <>

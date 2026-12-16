@@ -70,16 +70,18 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               ))}
             </ul>
           </div>
-          <div className="space-y-3">
-            <p className="eyebrow">Links</p>
-            <div className="flex flex-col gap-2">
-              {project.links.map((link) => (
-                <ExternalLink key={link.href} href={link.href}>
-                  {link.label}
-                </ExternalLink>
-              ))}
+          {project.links.length ? (
+            <div className="space-y-3">
+              <p className="eyebrow">Links</p>
+              <div className="flex flex-col gap-2">
+                {project.links.map((link) => (
+                  <ExternalLink key={link.href} href={link.href}>
+                    {link.label}
+                  </ExternalLink>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </aside>
       </div>
     </div>

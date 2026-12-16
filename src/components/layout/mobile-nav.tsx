@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
-  Boxes,
   LayoutGrid,
+  Library,
   Mail,
   Menu,
   NotebookPen,
@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, React.ReactNode> = {
   Work: <LayoutGrid aria-hidden="true" className="size-4" />,
-  Products: <Boxes aria-hidden="true" className="size-4" />,
+  Papershelf: <Library aria-hidden="true" className="size-4" />,
   Writing: <NotebookPen aria-hidden="true" className="size-4" />,
   About: <User aria-hidden="true" className="size-4" />,
   Contact: <Mail aria-hidden="true" className="size-4" />,

@@ -39,7 +39,7 @@ export async function EngineeringSection({ experience }: EngineeringSectionProps
   return (
     <SectionShell
       id="engineering"
-      index="03"
+      index="02"
       eyebrow="Engineering & open source"
       title={
         <>

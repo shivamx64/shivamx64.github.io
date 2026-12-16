@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -63,9 +64,15 @@ export function FloatingNavbar() {
           >
             <span
               aria-hidden="true"
-              className="grid size-7 place-items-center border border-foreground/30 font-mono text-[0.6rem] leading-none font-medium text-foreground transition-colors duration-200 group-hover:border-primary group-hover:text-primary"
+              className="relative block size-7 shrink-0 overflow-hidden border border-foreground/30 transition-colors duration-200 group-hover:border-primary"
             >
-              SJ
+              <Image
+                src="/images/profile/avatar.webp"
+                alt=""
+                fill
+                sizes="28px"
+                className="object-cover"
+              />
             </span>
             <span className="font-heading text-[1.05rem] leading-none tracking-[-0.01em] text-foreground">
               {siteConfig.name}

@@ -8,7 +8,7 @@ export function AboutSection() {
   return (
     <SectionShell
       id="about"
-      index="06"
+      index="05"
       eyebrow="About"
       title={
         <>

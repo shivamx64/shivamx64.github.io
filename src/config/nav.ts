@@ -7,9 +7,9 @@ export const navigationItems: NavItem[] = [
     description: "Selected engineering projects and case studies",
   },
   {
-    href: "/products",
-    label: "Products",
-    description: "Digital products I design, build, and ship",
+    href: "/papershelf",
+    label: "Papershelf",
+    description: "Research papers and implementation notes I’m reading",
   },
   {
     href: "/blog",

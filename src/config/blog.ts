@@ -27,6 +27,12 @@ export const blogConfig = {
         "Storage engines, indexes, compaction, durability, query behavior, and write-heavy systems.",
     },
     {
+      label: "MultiMedia Systems Engineering",
+      slug: "multimedia-systems-engineering",
+      description:
+        "Video, audio, and image processing, streaming, and the systems that make it all work.",
+    },
+    {
       label: "Data Structures and Algorithms",
       slug: "dsa",
       description:
